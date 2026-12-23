@@ -10,12 +10,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..700;1,9..144,200..700&family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="home.css">
 </head>
-<body>
-    <div class="ambient" aria-hidden="true"></div>
-    <canvas id="life-canvas" aria-hidden="true"></canvas>
-    <div class="vignette" aria-hidden="true"></div>
-    <div class="grain" aria-hidden="true"></div>
+<body class="home-page">
 
     <header>
         <nav>
@@ -23,7 +20,7 @@
                 <img src="images/unktok_logo.svg" alt="" width="120" height="80">
             </a>
             <div class="nav-links">
-                <a href="#" class="nav-link" id="about-link"><span>About</span></a>
+                <a href="#thesis" class="nav-link"><span>About</span></a>
                 <a href="blog/" class="nav-link"><span>Lab Notes</span></a>
                 <a href="#" class="nav-link contact" id="contact-link">
                     <span>Contact</span>
@@ -36,39 +33,37 @@
     </header>
 
     <main>
-        <section class="hero">
-            <div class="hero-inner">
-                <span class="eyebrow">
-                    <span class="pulse" aria-hidden="true"></span>
-                    Meta-Science · AI-Native Research
-                </span>
-
-                <h1 id="headline" aria-label="Bringing the unknown to known">
-                    <span class="word"><span>Bringing</span></span>
-                    <span class="word"><span>the</span></span>
-                    <span class="word is-italic"><span>unknown</span></span>
-                    <span class="word"><span>to</span></span>
-                    <span class="word"><span>known.</span></span>
-                </h1>
-
-                <p class="lede">
-                    A meta-science laboratory cultivating autonomous, self-improving scientific systems — providing corporate AI solution services, AI implementation support, AI-powered analysis and research support, systems development, and research consulting.
-                </p>
-
-                <div class="cta-row">
-                    <a href="#" class="btn primary" id="about-cta">
-                        Read the thesis
-                        <span class="pip" aria-hidden="true">
-                            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6 H10"/><path d="M7 3 L10 6 L7 9"/></svg>
-                        </span>
-                    </a>
-                    <a href="#" class="btn" id="contact-cta">
-                        Begin a conversation
-                        <span class="pip" aria-hidden="true">
-                            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10 L10 2"/><path d="M4 2 H10 V8"/></svg>
-                        </span>
-                    </a>
+        <section class="home-hero">
+            <canvas id="octopus-canvas" aria-hidden="true"></canvas>
+            <div class="home-wrap home-hero-grid">
+                <div class="home-hero-copy">
+                    <h1>
+                        <span class="line">Bringing</span>
+                        <span class="line dim">the <em>unknown</em></span>
+                        <span class="line">to known.</span>
+                    </h1>
+                    <p>Unktok is a meta-science company building autonomous scientific systems that improve themselves. We help companies adopt AI, support research, and develop research software.</p>
+                    <div class="home-actions">
+                        <a href="mailto:shiro.takagi@unktok.com" class="home-button" id="contact-cta">Contact us</a>
+                        <a href="#thesis" class="home-link">Read the thesis</a>
+                    </div>
                 </div>
+                <div id="octopus-spot" aria-hidden="true"></div>
+            </div>
+        </section>
+
+        <section class="home-wrap home-thesis" id="thesis">
+            <div class="home-thesis-copy">
+                <h2>Today’s science is a narrow slice of the science that could be.</h2>
+                <div>
+                    <p>Science could be structured in countless ways, with different methods, incentives, forms of collaboration, and roles for technology. We use only the few that emerged historically. Unktok builds self-evolving scientific systems to explore the rest.</p>
+                    <a href="#thesis" class="home-link" id="about-cta">Read the full thesis</a>
+                </div>
+            </div>
+            <canvas id="field-canvas" role="img" aria-label="A field of small pixel patterns, each different, with one small cluster lit in pink"></canvas>
+            <div class="home-legend">
+                <span class="lit">Scientific systems in use today</span>
+                <span>Systems not yet tried</span>
             </div>
         </section>
 
@@ -124,5 +119,6 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="home.js"></script>
 </body>
 </html>

@@ -1,0 +1,218 @@
+/* Home page: pixel octopus hero and the field of possible sciences.
+   Loaded by index.html only, so other pages keep styles.css as it is. */
+
+.home-page {
+  --brand-pink: #ff4499;
+  --home-body: #cfccc4;
+}
+
+html:has(.home-page) {
+  scroll-behavior: smooth;
+}
+
+.home-wrap {
+  width: 100%;
+  max-width: 1408px;
+  margin: 0 auto;
+  padding-inline: clamp(20px, 4.5vw, 64px);
+}
+
+.home-page a:focus-visible {
+  outline: 3px solid var(--bio-cyan);
+  outline-offset: 3px;
+}
+
+/* Hero */
+
+.home-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+#octopus-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.home-hero-grid {
+  position: relative;
+  min-height: min(100svh, 960px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 24px 48px;
+  padding-block: 120px 72px;
+}
+
+.home-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.home-page h1 {
+  font-weight: 400;
+  font-size: clamp(56px, 7.3vw, 105px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.home-page h1 .line {
+  display: block;
+  white-space: nowrap;
+}
+
+.home-page h1 .dim {
+  color: #96938c;
+}
+
+.home-hero-copy p,
+.home-thesis-copy p {
+  margin: 0;
+  color: var(--home-body);
+  font-size: 17px;
+  line-height: 1.85;
+  text-wrap: pretty;
+}
+
+.home-hero-copy p {
+  max-width: 500px;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+}
+
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 34px;
+  border-radius: 28px;
+  background: var(--brand-pink);
+  color: var(--bg);
+  font-size: 17px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.3s var(--ease-soft);
+}
+
+.home-button:hover {
+  background: #ff6fb0;
+}
+
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 17px;
+  text-decoration: underline;
+  text-decoration-color: #77746d;
+  text-underline-offset: 7px;
+}
+
+.home-link:hover {
+  text-decoration-color: var(--brand-pink);
+}
+
+#octopus-spot {
+  height: clamp(300px, 40vw, 560px);
+}
+
+/* Thesis */
+
+.home-thesis {
+  padding-block: 104px 120px;
+  scroll-margin-top: 0;
+}
+
+.home-thesis-copy {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: end;
+  gap: 32px 72px;
+}
+
+.home-thesis h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(32px, 4.2vw, 60px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.home-thesis .home-link {
+  margin-top: 12px;
+}
+
+#field-canvas {
+  display: block;
+  width: 100%;
+  height: 420px;
+  margin-top: 64px;
+}
+
+.home-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 36px;
+  margin-top: 24px;
+  color: var(--home-body);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.home-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.home-legend span::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: #5a5852;
+}
+
+.home-legend .lit::before {
+  background: var(--brand-pink);
+}
+
+/* Line the existing strip and footer up with the sections above */
+
+.home-page .specimen,
+.home-page footer {
+  max-width: 1408px;
+  padding-inline: clamp(20px, 4.5vw, 64px);
+}
+
+@media (max-width: 880px) {
+  .home-hero-grid,
+  .home-thesis-copy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-hero-grid {
+    min-height: 0;
+    row-gap: 48px;
+  }
+
+  .home-thesis {
+    padding-block: 72px 88px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.home-page) {
+    scroll-behavior: auto;
+  }
+}

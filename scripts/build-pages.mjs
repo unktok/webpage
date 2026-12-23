@@ -14,6 +14,8 @@ const publicFiles = [
   "index.html",
   "styles.css",
   "script.js",
+  "home.css",
+  "home.js",
   "privacy.html",
   "terms.html",
   "gg-privacy.html",
