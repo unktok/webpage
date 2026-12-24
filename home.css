@@ -275,8 +275,13 @@ html:has(.home-page) {
 }
 
 @media (max-width: 360px) {
+  .home-page .nav-link:not(.contact) {
+    padding-inline: 4px;
+  }
+
   .home-page .nav-link.contact {
-    padding: 14px;
+    padding: 14px 12px;
+    margin-left: 4px;
   }
 
   .home-page .nav-link.contact .pip {
