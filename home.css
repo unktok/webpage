@@ -1,7 +1,17 @@
 /* Home page: pixel octopus hero and the field of possible sciences.
    Loaded by index.html only, so other pages keep styles.css as it is. */
 
+/* Unktok Dot: original typeface drawn on a 16-dot em, with 2-dot strokes.
+   It stays crisp at sizes that are multiples of 16px. */
+@font-face {
+  font-family: 'Unktok Dot';
+  src: url('fonts/unktok-dot.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
 .home-page {
+  --font-display: 'Unktok Dot', ui-monospace, monospace;
   --brand-pink: #ff4499;
   --home-body: #cfccc4;
 }
@@ -52,20 +62,22 @@ html:has(.home-page) {
   gap: 32px;
 }
 
-.home-page h1 {
+/* home.js draws the headline on the canvas; the text stays for readers,
+   search engines and visitors without scripts */
+#dot-headline {
   font-weight: 400;
-  font-size: clamp(56px, 7.3vw, 105px);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  font-size: 48px;
+  line-height: 1.2;
+  letter-spacing: 0;
 }
 
-.home-page h1 .line {
-  display: block;
+#dot-headline.is-drawn span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
-}
-
-.home-page h1 .dim {
-  color: #96938c;
 }
 
 .home-hero-copy p,
@@ -143,9 +155,9 @@ html:has(.home-page) {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(32px, 4.2vw, 60px);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-size: 48px;
+  line-height: 1.25;
+  letter-spacing: 0;
   text-wrap: balance;
 }
 
@@ -187,6 +199,25 @@ html:has(.home-page) {
   background: var(--brand-pink);
 }
 
+/* Unktok Dot has no italic, so avoid a slanted imitation */
+
+.home-page .specimen span b,
+.home-page .popup h2,
+.home-page .popup h2 em {
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.home-page .specimen span b {
+  font-size: 16px;
+}
+
+.home-page .popup h2 {
+  font-size: 32px;
+  line-height: 1.25;
+}
+
 /* Line the existing strip and footer up with the sections above */
 
 .home-page .specimen,
@@ -208,6 +239,10 @@ html:has(.home-page) {
 
   .home-thesis {
     padding-block: 72px 88px;
+  }
+
+  .home-thesis h2 {
+    font-size: 32px;
   }
 }
 

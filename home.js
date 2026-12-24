@@ -1,10 +1,12 @@
 /* Home page canvases. Loaded by index.html only.
+   - Headline: original lettering set in the same tiles as the octopus
    - Octopus: the logo mark rebuilt from pixels that gather, sway and scatter
    - Field: many possible scientific systems, with only a small cluster lit */
 
 (() => {
   const PINK = '#ff4499';
   const INK = '#f4f1ea';
+  const UNKNOWN = '#b0ada5';
   const TINTS = ['#7fffe1', '#b89dff', '#f6c87a', '#ff9ec7'];
 
   // The logo mark on a 76-column grid: # body, o eye, . empty
@@ -56,6 +58,47 @@
     '......................######....................######......................',
   ];
 
+  // Headline lettering drawn for this page: [rows below the ascender, tiles].
+  // To change the headline's words, add any missing letters here.
+  const LETTERS = {
+    'B': [0, ['######.', '#######', '##...##', '##...##', '##...##', '######.', '######.', '##...##', '##...##', '##...##', '#######', '######.']],
+    'r': [4, ['##.##', '#####', '###..', '##...', '##...', '##...', '##...', '##...']],
+    'i': [0, ['##', '##', '..', '..', '##', '##', '##', '##', '##', '##', '##', '##']],
+    'n': [4, ['##.###.', '#######', '###..##', '##...##', '##...##', '##...##', '##...##', '##...##']],
+    'o': [4, ['.#####.', '#######', '##...##', '##...##', '##...##', '##...##', '#######', '.#####.']],
+    'g': [4, ['.###.##', '#######', '##..###', '##...##', '##...##', '##..###', '#######', '.###.##', '.....##', '##...##', '#######', '.#####.']],
+    't': [1, ['.##..', '.##..', '.##..', '#####', '#####', '.##..', '.##..', '.##..', '.##..', '.####', '..###']],
+    'h': [0, ['##.....', '##.....', '##.....', '##.....', '##.###.', '#######', '###..##', '##...##', '##...##', '##...##', '##...##', '##...##']],
+    'e': [4, ['.#####.', '#######', '##...##', '#######', '#######', '##.....', '#######', '.######']],
+    'u': [4, ['##...##', '##...##', '##...##', '##...##', '##...##', '##..###', '#######', '.###.##']],
+    'k': [0, ['##.....', '##.....', '##.....', '##.....', '##...##', '##..##.', '##.##..', '####...', '####...', '##.##..', '##..##.', '##...##']],
+    'w': [4, ['##..##..##', '##..##..##', '##..##..##', '##..##..##', '##..##..##', '##..##..##', '##########', '.###..###.']],
+    '.': [10, ['##', '##']],
+  };
+
+  const HEADLINE_WIDE = [['Bringing'], ['the unknown', true], ['to known.']];
+  const HEADLINE_NARROW = [['Bringing'], ['the', true], ['unknown', true], ['to known.']];
+  const LINE_ROWS = 19;
+  const LETTER_GAP = 2;
+  const WORD_GAP = 4;
+
+  function layOutLine(text) {
+    const tiles = [];
+    let x = 0;
+    for (const char of text) {
+      if (char === ' ') {
+        x += WORD_GAP;
+        continue;
+      }
+      const [top, rows] = LETTERS[char];
+      rows.forEach((row, j) => {
+        for (let i = 0; i < row.length; i++) if (row[i] === '#') tiles.push([x + i, top + j]);
+      });
+      x += rows[0].length + LETTER_GAP;
+    }
+    return { tiles, width: x - LETTER_GAP };
+  }
+
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // Seeded, so the layout is the same on every visit and after every resize
@@ -89,7 +132,8 @@
   function initOctopus() {
     const canvas = document.getElementById('octopus-canvas');
     const spot = document.getElementById('octopus-spot');
-    if (!canvas || !spot) return;
+    const headline = document.getElementById('dot-headline');
+    if (!canvas || !spot || !headline) return;
 
     const hero = canvas.parentElement;
     const startedAt = performance.now();
@@ -99,7 +143,57 @@
     let frame = 0;
     let scene = null;
 
+    // Sizes the heading box to the lettering, so the copy below it lines up
+    function measureHeadline() {
+      const available = headline.clientWidth;
+      const layOut = (lines) => lines.map(([text, unknown]) => ({ ...layOutLine(text), unknown }));
+      const widest = (lines) => Math.max(...lines.map((line) => line.width));
+      let lines = layOut(HEADLINE_WIDE);
+      let cell = Math.min(7, Math.floor(available / widest(lines)));
+      if (cell < 5) {
+        lines = layOut(HEADLINE_NARROW);
+        cell = Math.min(7, Math.max(3, Math.floor(available / widest(lines))));
+      }
+      headline.style.height = `${(lines.length * LINE_ROWS - 3) * cell}px`;
+      return { lines, cell };
+    }
+
+    function headlineTiles({ lines, cell }, left, top) {
+      const random = seededRandom(5);
+      const tiles = [];
+      lines.forEach(({ tiles: line, width, unknown }, row) => {
+        for (const [i, j] of line) {
+          const tile = (reach, angle, color, alpha) => {
+            const startAngle = random() * Math.PI * 2;
+            const startDistance = 30 + random() * 160;
+            tiles.push({
+              x: left + i * cell + Math.cos(angle) * reach,
+              y: top + (row * LINE_ROWS + j) * cell + Math.sin(angle) * reach * 0.7,
+              i, j, cell, color, alpha,
+              low: unknown ? 0.22 : 0,
+              floating: reach > 0,
+              delay: random() * 0.35,
+              phase: random() * Math.PI * 2,
+              startX: Math.cos(startAngle) * startDistance,
+              startY: Math.sin(startAngle) * startDistance,
+            });
+          };
+          // Every letter keeps its shape. The unknown also sheds a few tiles,
+          // more toward the end of the line.
+          const along = i / width;
+          const sheds = Boolean(unknown) && random() < 0.03 + 0.12 * along;
+          tile(0, 0, unknown ? UNKNOWN : INK, sheds ? 0.45 : 1);
+          if (sheds) {
+            const tint = random() < 0.6 ? TINTS[Math.floor(random() * TINTS.length)] : UNKNOWN;
+            tile((1.5 + random() * random() * 8 * (0.3 + along)) * cell, random() * Math.PI * 2, tint, 0.9);
+          }
+        }
+      });
+      return tiles;
+    }
+
     function build() {
+      const lettering = measureHeadline();
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
       if (!width) return;
@@ -114,7 +208,8 @@
       const originX = Math.round(left + (box.width - cols * cell) / 2);
       const originY = Math.round(top + (box.height - rows * cell) / 2 - cell * 2);
       const random = seededRandom(7);
-      const cells = [];
+      const title = headline.getBoundingClientRect();
+      const cells = headlineTiles(lettering, title.left - from.left, title.top - from.top);
 
       MARK.forEach((row, j) => {
         for (let i = 0; i < cols; i++) {
@@ -136,7 +231,7 @@
           // Keep loose pixels off the header and the copy
           if (drift && (y < 92 || (wide ? x < left - 24 : y < top))) continue;
           cells.push({
-            x, y, i, j, low, delay, alpha, phase,
+            x, y, i, j, cell, low, delay, alpha, phase,
             floating: drift > cell,
             color: row[i] === 'o' ? '#ffffff' : tint,
             startX: Math.cos(startAngle) * startDistance,
@@ -159,14 +254,14 @@
           phase: random() * Math.PI * 2,
         });
       }
-      scene = { cell, cells, dust };
+      scene = { cells, dust };
     }
 
     function draw(time) {
       if (!scene) return;
       const ctx = prepare(canvas);
       if (!ctx) return;
-      const { cell, cells, dust } = scene;
+      const { cells, dust } = scene;
       const still = reduceMotion.matches;
 
       for (const d of dust) {
@@ -180,6 +275,7 @@
       }
 
       for (const c of cells) {
+        const { cell } = c;
         const progress = still ? 1 : Math.min(1, Math.max(0, (time - c.delay) / 1.1));
         const eased = 1 - Math.pow(1 - progress, 4);
         let x = c.x + c.startX * (1 - eased);
@@ -238,6 +334,7 @@
     }).observe(canvas);
     new ResizeObserver(() => { build(); draw(now()); }).observe(hero);
 
+    headline.classList.add('is-drawn');
     build();
     run();
   }

@@ -24,7 +24,7 @@ const publicFiles = [
   "tiktok-creative-lab.html",
   "404.html",
 ];
-const publicDirectories = ["api", "blog", "images"];
+const publicDirectories = ["api", "blog", "fonts", "images"];
 
 // Pages already serves extensionless HTML routes. Netlify's rewrites back to
 // .html would loop with Pages' automatic redirects, so do not publish _redirects.

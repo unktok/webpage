@@ -8,7 +8,8 @@
     <link rel="icon" type="image/svg+xml" href="images/unktok_icon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..700;1,9..144,200..700&family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preload" href="fonts/unktok-dot.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="home.css">
 </head>
@@ -37,11 +38,7 @@
             <canvas id="octopus-canvas" aria-hidden="true"></canvas>
             <div class="home-wrap home-hero-grid">
                 <div class="home-hero-copy">
-                    <h1>
-                        <span class="line">Bringing</span>
-                        <span class="line dim">the <em>unknown</em></span>
-                        <span class="line">to known.</span>
-                    </h1>
+                    <h1 id="dot-headline"><span>Bringing the unknown to known.</span></h1>
                     <p>Unktok is a meta-science company building autonomous scientific systems that improve themselves. We help companies adopt AI, support research, and develop research software.</p>
                     <div class="home-actions">
                         <a href="mailto:shiro.takagi@unktok.com" class="home-button" id="contact-cta">Contact us</a>
