@@ -2,6 +2,15 @@
    Unktok — Artificial Life Edition
    ========================================================================== */
 
+/* Unktok Dot: original typeface drawn on a 16-dot em, with 2-dot strokes.
+   It stays crisp at sizes that are multiples of 16px. */
+@font-face {
+  font-family: 'Unktok Dot';
+  src: url('fonts/unktok-dot.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   --font-display: 'Fraunces', 'PP Editorial New', ui-serif, Georgia, serif;
   --font-sans: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -1213,6 +1222,21 @@ footer a:hover {
   font-size: clamp(2.5rem, 6vw, 5rem);
   line-height: 1.04;
   margin: 28px 0 18px;
+}
+
+/* Lab Notes list title only; article titles stay in the display serif */
+.blog-hero h1.dot-title {
+  font-family: 'Unktok Dot', var(--font-mono);
+  font-weight: 400;
+  font-size: 80px;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+@media (max-width: 720px) {
+  .blog-hero h1.dot-title {
+    font-size: 48px;
+  }
 }
 
 .blog-hero .lede {

@@ -1,15 +1,6 @@
 /* Home page: pixel octopus hero and the field of possible sciences.
    Loaded by index.html only, so other pages keep styles.css as it is. */
 
-/* Unktok Dot: original typeface drawn on a 16-dot em, with 2-dot strokes.
-   It stays crisp at sizes that are multiples of 16px. */
-@font-face {
-  font-family: 'Unktok Dot';
-  src: url('fonts/unktok-dot.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-
 .home-page {
   --font-display: 'Unktok Dot', ui-monospace, monospace;
   --brand-pink: #ff4499;
@@ -243,6 +234,53 @@ html:has(.home-page) {
 
   .home-thesis h2 {
     font-size: 32px;
+  }
+}
+
+/* Keep the menu labels on phones */
+
+@media (max-width: 520px) {
+  .home-page > header {
+    left: 12px;
+    right: 12px;
+  }
+
+  .home-page nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 6px 6px 6px 12px;
+  }
+
+  .home-page .logo img {
+    height: 24px;
+  }
+
+  .home-page .nav-links {
+    gap: 0;
+  }
+
+  .home-page .nav-link:not(.contact) {
+    padding: 14px 8px;
+  }
+
+  .home-page .nav-link:not(.contact)::before {
+    display: none;
+  }
+
+  .home-page .nav-link:not(.contact) span {
+    display: inline;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 360px) {
+  .home-page .nav-link.contact {
+    padding: 14px;
+  }
+
+  .home-page .nav-link.contact .pip {
+    display: none;
   }
 }
 
